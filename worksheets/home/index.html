@@ -1,0 +1,878 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Homeowners Quote Info | Paragon</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+  /* Agent worksheet: one long page that follows the paper form, Paragon green on paper / near-black. */
+  :root {
+    --ink: #0B0D10; --paper: #FAFAF8; --surface: #FFFFFF; --accent: #03B588; --accent-deep: #02795B;
+    --line: #E1E1DC; --danger: #990000;
+    --font-display: 'Montserrat', system-ui, sans-serif;
+    --font-body: 'Open Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #F2F3F1; --paper: #0B0D10; --surface: #14171B; --accent: #1FE3AC; --accent-deep: #03B588;
+      --line: #24272C; --danger: #E4665F; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #F2F3F1; --paper: #0B0D10; --surface: #14171B; --accent: #1FE3AC; --accent-deep: #03B588;
+    --line: #24272C; --danger: #E4665F; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.2rem; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; -webkit-font-smoothing: antialiased; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  .preview-banner { font-family: var(--font-mono); font-size: .72rem; text-align: center; padding: .55rem 1rem; background: color-mix(in srgb, var(--accent) 14%, var(--surface)); border-bottom: 1.5px solid var(--line); }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 1.25rem; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.2rem 0 .6rem; }
+  .logo { display: block; height: 64px; width: auto; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .logo { filter: invert(1); } }
+  :root[data-theme="dark"] .logo { filter: invert(1); }
+  .eyebrow { font-family: var(--font-mono); font-size: .72rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-deep); margin: 0 0 .5rem; text-align: right; }
+  h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.12; margin: 0; text-wrap: balance; text-align: right; }
+  .head-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; margin: .6rem 0 0; }
+  .head-meta .field { grid-column: auto; }
+
+  nav.jump { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(6px); border-bottom: 1.5px solid var(--line); margin-top: 1rem; }
+  nav.jump .wrap { display: flex; gap: .3rem 1.1rem; overflow-x: auto; padding-top: .6rem; padding-bottom: .6rem; scrollbar-width: none; }
+  nav.jump a { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); opacity: .6; text-decoration: none; white-space: nowrap; }
+  nav.jump a:hover { opacity: 1; color: var(--accent-deep); }
+
+  main { padding: 1.2rem 0 5rem; }
+  .group-title { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-deep); margin: 3rem 0 0; padding-bottom: .5rem; border-bottom: 2px solid var(--accent); }
+  .group-title:first-child { margin-top: .5rem; }
+  section.sec { margin-top: 2rem; min-width: 0; }
+  .sec-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 0 0 .25rem; }
+  .sec-hint { opacity: .6; font-size: .9rem; margin: 0 0 1.1rem; max-width: 62ch; }
+
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.15rem 1.1rem; margin-top: 1rem; }
+  .field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; grid-column: span 3; }
+  .field.w2 { grid-column: span 2; } .field.w3 { grid-column: span 3; } .field.w4 { grid-column: span 4; } .field.w6 { grid-column: 1 / -1; }
+  label, .flabel { font-size: .74rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; opacity: .65; margin: 0; }
+  .flabel small { text-transform: none; letter-spacing: 0; font-weight: 500; opacity: .8; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, input:not([type]) {
+    font-family: var(--font-body); font-size: 1.02rem; color: var(--ink); background: transparent;
+    border: none; border-bottom: 1.5px solid var(--line); border-radius: 0; padding: .5rem .1rem;
+    outline: none; transition: border-color .15s ease; width: 100%; min-width: 0;
+  }
+  select option { color: #0B0D10; background: #fff; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--ink); opacity: .3; }
+  input[readonly] { opacity: .7; }
+  textarea { font-family: var(--font-body); font-size: 1.02rem; color: var(--ink); background: transparent; border: 1.5px solid var(--line); border-radius: 0; padding: .65rem .7rem; outline: none; width: 100%; min-height: 6rem; resize: vertical; }
+  .field-error input, .field-error select { border-bottom-color: var(--danger); }
+  .field-error > label, .field-error > .flabel { color: var(--danger); opacity: 1; }
+
+  /* Yes / No and short choices */
+  .qrow { flex-direction: row; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; padding: .65rem 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .qrow .flabel { flex: 1 1 22rem; text-transform: none; letter-spacing: 0; font-size: .96rem; font-weight: 500; opacity: .92; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: .35rem; }
+  .seg label { position: relative; text-transform: none; letter-spacing: 0; font-size: .88rem; font-weight: 600; opacity: 1; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .seg span { display: block; padding: .42rem .95rem; border: 1.5px solid var(--line); background: var(--surface); transition: border-color .12s, background .12s; }
+  .seg label:hover span { border-color: var(--accent); }
+  .seg input:checked + span { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 16%, var(--surface)); color: var(--ink); }
+  .seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .field:not(.qrow) .seg { margin-top: .1rem; }
+
+  .card { border: 1.5px solid var(--line); background: var(--surface); padding: 1.1rem 1.1rem 1.3rem; margin-top: 1.1rem; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: .2rem; }
+  .card-head strong { font-family: var(--font-mono); font-size: .74rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-deep); }
+  .sub { font-family: var(--font-display); font-weight: 700; font-size: .85rem; margin: 1.2rem 0 -.2rem; grid-column: 1 / -1; opacity: .8; }
+  .add-btn { border: 1.5px dashed var(--line); background: transparent; color: var(--ink); padding: .85rem 1rem; width: 100%; cursor: pointer; font-family: var(--font-display); font-weight: 700; font-size: .9rem; margin-top: 1.1rem; }
+  .add-btn:hover { border-color: var(--accent); }
+  .link-btn { background: none; border: none; color: var(--ink); opacity: .65; cursor: pointer; font: inherit; font-size: .85rem; text-decoration: underline; padding: 0; }
+  .link-btn:hover { opacity: 1; }
+  .btn:focus-visible, .add-btn:focus-visible, .link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1rem; border: 1.5px solid var(--line); background: var(--surface); }
+  table.cov { border-collapse: collapse; width: 100%; min-width: 520px; }
+  table.cov th, table.cov td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.cov th { font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-deep); }
+  table.cov tr:last-child td { border-bottom: 0; }
+  table.cov td:first-child { font-weight: 600; font-size: .92rem; white-space: nowrap; }
+  table.cov select { font-size: .95rem; }
+  .covnote { display: flex; justify-content: flex-end; margin-top: .6rem; }
+
+  .deliver { margin-top: 3rem; border: 1.5px solid var(--ink); background: var(--surface); padding: 1.5rem 1.4rem 1.6rem; }
+  .chip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1rem; }
+  .chip-row label { text-transform: none; letter-spacing: 0; opacity: 1; cursor: pointer; position: relative; }
+  .chip-row input { position: absolute; opacity: 0; inset: 0; margin: 0; width: 100%; height: 100%; cursor: pointer; }
+  .chip-row .chip { display: flex; flex-direction: column; gap: .2rem; border: 1.5px solid var(--line); padding: .9rem 1rem; font-family: var(--font-display); font-weight: 700; font-size: .98rem; }
+  .chip-row .chip small { font-family: var(--font-body); font-weight: 400; font-size: .78rem; opacity: .6; }
+  .chip-row label:hover .chip { border-color: var(--accent); }
+  .chip-row input:checked + .chip { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+  .chip-row input:focus-visible + .chip { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opt { margin-top: 1.2rem; }
+  .check { display: flex; gap: .65rem; align-items: flex-start; font-size: .88rem; line-height: 1.5; text-transform: none; letter-spacing: 0; font-weight: 400; opacity: .85; margin-top: .9rem; cursor: pointer; }
+  .check input { margin-top: .25rem; }
+  .privacy { font-family: var(--font-mono); font-size: .74rem; color: var(--accent-deep); margin: 1.1rem 0 0; line-height: 1.6; }
+  .error { color: var(--danger); font-size: .9rem; margin: 1rem 0 0; min-height: 1.3em; }
+  .actions { display: flex; gap: 1rem; align-items: center; margin-top: 1rem; flex-wrap: wrap; }
+  .btn { font-family: var(--font-display); font-weight: 700; font-size: .98rem; padding: .9rem 1.8rem; border: 1.5px solid var(--ink); cursor: pointer; transition: background .15s, color .15s, opacity .15s; }
+  .btn-primary { background: var(--ink); color: var(--paper); }
+  .btn-primary:hover { background: var(--accent-deep); border-color: var(--accent-deep); color: #fff; }
+  .btn-primary:disabled { opacity: .4; cursor: not-allowed; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+  .result { margin-top: 1.4rem; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--surface)); padding: 1.1rem 1.2rem; }
+  .result.warn { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+  .result h3 { font-family: var(--font-display); font-size: 1rem; margin: 0 0 .5rem; }
+  .result ul { margin: 0 0 .8rem; padding-left: 1.2rem; line-height: 1.6; font-size: .95rem; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 1rem; }
+    .field, .field.w2, .field.w3, .field.w4 { grid-column: 1 / -1; }
+    .head-meta { grid-template-columns: 1fr; }
+    .chip-row { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; align-items: flex-start; }
+    h1, .eyebrow { text-align: left; }
+    .qrow { flex-direction: column; align-items: flex-start; }
+  }
+  @media print { nav.jump, .deliver, .add-btn, .link-btn, .preview-banner { display: none !important; } body { background: #fff; color: #000; } }
+</style></head>
+<body>
+<div class="preview-banner" id="previewBanner" hidden>Preview. Nothing on this page is sent to EZLynx. PDFs still download normally.</div>
+<div class="wrap">
+  <header class="topbar">
+    <img class="logo" id="logo" alt="Paragon Insurance Group" src="data:image/png;base64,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">
+    <div><p class="eyebrow">Agent worksheet</p><h1>Homeowners Quote Info</h1></div>
+  </header>
+  <div class="head-meta">
+    <div class="field"><label for="wsDate">Date</label><input id="wsDate" name="wsDate" type="date"></div>
+    <div class="field"><label for="wsAgent">Taken by</label><input id="wsAgent" name="wsAgent" autocomplete="off" placeholder="Agent name"></div>
+  </div>
+</div>
+<nav class="jump" id="jump" aria-label="Sections"><div class="wrap" id="jumpLinks"></div></nav>
+
+<main class="wrap">
+  <form id="ws" novalidate autocomplete="off">
+    <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div id="body"></div>
+
+    <section class="deliver" id="deliver">
+      <h2 class="sec-title" style="margin:0">What should we do with this?</h2>
+      <p class="sec-hint" style="margin:.25rem 0 0">Pick where it goes. Nothing is saved on this page.</p>
+      <div class="chip-row seg-like" role="radiogroup" aria-label="Where this goes">
+        <label><input type="radio" name="deliver" value="ezlynx"><span class="chip">EZLynx opportunity<small>Posts it as a note on the applicant</small></span></label>
+        <label><input type="radio" name="deliver" value="pdf"><span class="chip">PDF<small>Downloads a copy to this device</small></span></label>
+        <label><input type="radio" name="deliver" value="both" checked><span class="chip">Both<small>Post to EZLynx and download</small></span></label>
+      </div>
+      <div class="opt" id="ezOpts">
+        <p class="flabel" style="margin-bottom:.5rem">In EZLynx</p>
+        <div class="seg" role="radiogroup" aria-label="EZLynx handling">
+          <label><input type="radio" name="ezmode" value="new" checked><span>New applicant + opportunity</span></label>
+          <label><input type="radio" name="ezmode" value="note"><span>Applicant exists: add a note only</span></label>
+        </div>
+        <p class="sec-hint" style="margin:.6rem 0 0">A note is matched to the applicant by email. If no applicant has that email, the note is not saved, so use the PDF as a backup.</p>
+      </div>
+      <div class="opt" id="pdfOpts">
+        <label class="check"><input type="checkbox" id="fullSsn"> Show full Social Security numbers on the PDF (otherwise only the last four digits)</label>
+      </div>
+      <p class="privacy">Social Security numbers never go to EZLynx. They exist only on this screen and, if you choose it, on the PDF.</p>
+      <p class="error" id="formError" role="alert"></p>
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="go">Send and download</button>
+        <button type="button" class="link-btn" id="clearBtn">Clear the form</button>
+      </div>
+      <div id="result" hidden></div>
+    </section>
+  </form>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // ---- Settings ------------------------------------------------------------
+  const MODE = 'home';            // 'auto' | 'home' | 'combined'
+  const PAGE_TITLE = 'Homeowners Quote Info';
+  // These worksheets reuse the Quick Quote Zaps (stage 1 creates applicant + opportunity, stage 2 adds the
+  // note), so nothing new is needed in Zapier. Point them at their own Zaps later by changing these two URLs.
+  const HOOKS = {
+    stage1: 'https://hooks.zapier.com/hooks/catch/29109447/414l3hb/',
+    stage2: 'https://hooks.zapier.com/hooks/catch/29109447/49il824/'
+  };
+  const SOURCE_NAME = 'Quote worksheet';
+  const LANDING_PAGE = 'worksheet-' + MODE;
+  const LOB = { auto: ['AUTOP', ''], home: ['HOME', ''], combined: ['AUTOP', 'HOME'] }[MODE];
+  const COVERAGE_NAME = { auto: 'Auto', home: 'Home', combined: 'Bundle' }[MODE];
+  const LIVE_HOSTS = ['breinlinger.co', 'www.breinlinger.co'];
+  const JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  const MAX_DRIVERS = 6;
+  // --------------------------------------------------------------------------
+
+  const params = new URLSearchParams(location.search);
+  const isLive = params.get('preview') !== '1' && (LIVE_HOSTS.indexOf(location.hostname) !== -1 || params.get('live') === '1');
+  const $ = (id) => document.getElementById(id);
+  const form = $('ws');
+  const clean = (v) => String(v == null ? '' : v).trim();
+  const digits = (v) => String(v || '').replace(/\D/g, '');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const US_STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split(' ');
+  const uuid = () => { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} return 'ws-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 9); };
+  const leadId = uuid();
+
+  // ---- Field model ---------------------------------------------------------
+  // type: text | tel | email | number | dob | ssn | zip | state | select | yn | radio | multi | textarea | age
+  // w: 2 = a third of the row, 3 = half (default), 4 = two thirds, 6 = full. showIf(g) gets a getter for the
+  // same card/section. secret: never sent to EZLynx.
+  const F = (id, label, o) => Object.assign({ id, label, type: 'text' }, o || {});
+  const YN = (id, label, o) => Object.assign({ id, label, type: 'yn', opts: ['Yes', 'No'], w: 6 }, o || {});
+  const yes = (k) => (g) => g(k) === 'Yes';
+  const SUB = (label) => ({ sub: label });
+
+  function applicantFields() {
+    const f = [
+      F('firstName', 'First name', { auto: 'given-name', req: true }),
+      F('lastName', 'Last name', { auto: 'family-name', req: true }),
+      F('phone', 'Phone', { type: 'tel' }),
+      F('email', 'Email', { type: 'email' }),
+      F('street', 'Street address', { w: 6 }),
+      F('city', 'City', { w: 2 }), F('state', 'State', { type: 'state', w: 2 }), F('zip', 'ZIP code', { type: 'zip', w: 2 })
+    ];
+    if (MODE === 'home') {
+      f.push(F('dob', 'Date of birth', { type: 'dob', w: 2 }),
+        F('ssn', 'SS#', { type: 'ssn', w: 2, secret: true }),
+        F('dl', "Driver's license no.", { w: 2, upper: true }),
+        F('dlState', 'License state', { type: 'state', w: 2 }));
+    }
+    f.push(
+      F('residence', 'Own or rent', { type: 'select', opts: ['Own', 'Rent'], w: 2 }),
+      F('yearsAtAddress', 'Years at current address', { type: 'number', w: 2 }),
+      F('prevAddress', 'Previous address (less than 3 years at current)', { w: 6, showIf: (g) => g('yearsAtAddress') !== '' && Number(g('yearsAtAddress')) < 3 })
+    );
+    return f;
+  }
+
+  const AUTO_HISTORY = [
+    YN('a_current', 'Currently insured?'),
+    F('a_curCo', 'Insurance company', { showIf: yes('a_current') }),
+    F('a_curYears', 'Years of continuous coverage', { type: 'number', showIf: yes('a_current') }),
+    YN('a_refused', 'Has any auto insurer refused or canceled your policy in the last 3 years?'),
+    F('a_refusedCo', 'Which company', { showIf: yes('a_refused') }),
+    F('a_refusedYears', 'Years with them', { type: 'number', showIf: yes('a_refused') }),
+    YN('a_accident', 'You or any household member in an accident in the last 3 years?'),
+    F('a_accidentDetail', 'Details (who, when)', { w: 6, showIf: yes('a_accident') }),
+    YN('a_ticket', 'You or any household member received a ticket for speeding or any other moving violation in the last 3 years?'),
+    F('a_ticketDetail', 'Details (who, when)', { w: 6, showIf: yes('a_ticket') }),
+    YN('a_suspended', 'You or any member of your household had a license suspended?'),
+    F('a_suspReason', 'Reason', { showIf: yes('a_suspended') }),
+    F('a_suspReinstated', 'Reinstated (date)', { showIf: yes('a_suspended') }),
+    YN('a_foreign', 'Anyone have an international or out-of-state license?'),
+    F('a_foreignDetail', 'Who and where', { w: 6, showIf: yes('a_foreign') }),
+    YN('a_erie', 'Have you ever had Erie Insurance?'),
+    YN('a_arrested', 'Have you ever been arrested?'),
+    F('a_arrestDetail', 'Date and place of arrest', { w: 6, showIf: yes('a_arrested') }),
+    YN('a_impair', 'Does any driver or household member of driving age have a mental or physical impairment or disability?'),
+    F('a_impairDetail', 'Details', { w: 6, showIf: yes('a_impair') })
+  ];
+  const AUTO_HOUSEHOLD = [
+    F('a_people', 'How many people live in the house', { type: 'number', w: 2 }),
+    F('a_licensed', 'How many licensed drivers', { type: 'number', w: 2 }),
+    YN('a_otherSusp', 'Any other licensed drivers with a current suspended license?'),
+    SUB('Car use'),
+    F('a_carUse', 'Car use', { type: 'select', opts: ['Work', 'Pleasure'], w: 2 }),
+    F('a_distWork', 'Distance to work, one way (mi)', { type: 'number', w: 2 }),
+    F('a_annual', 'Annual miles', { type: 'number', w: 2 }),
+    YN('a_uber', 'Uber or Uber Eats?'),
+    YN('a_blind', 'Blind spot warning device?'),
+    YN('a_brake', 'Automatic braking system?'),
+    YN('a_youth', 'Youthful driver: licensed under 3 years?'),
+    F('a_youthDate', 'Date licensed', { type: 'dob', showIf: yes('a_youth') })
+  ];
+  // One card per driver, each paired with their vehicle, like the paper form.
+  const DRIVER_FIELDS = [
+    F('name', 'Driver name', { w: 3 }),
+    F('relation', 'Relation', { type: 'select', opts: ['Self', 'Spouse', 'Domestic partner', 'Child', 'Parent', 'Relative', 'Other'], w: 3 }),
+    F('dob', 'DOB', { type: 'dob', w: 2 }),
+    F('age', 'Age', { type: 'age', w: 2 }),
+    F('ssn', 'SS#', { type: 'ssn', w: 2, secret: true }),
+    F('license', 'License no.', { w: 2, upper: true }),
+    F('licState', 'License state', { type: 'state', w: 2 }),
+    F('yrsLic', 'Years with license', { type: 'number', w: 2 }),
+    SUB('Vehicle'),
+    F('vin', 'VIN (fills year, make and model)', { w: 6, vin: true, short: 'VIN' }),
+    F('vYear', 'Year', { w: 2 }), F('vMake', 'Make', { w: 2 }), F('vModel', 'Model', { w: 2 }),
+    F('vAnnual', 'Annual miles', { type: 'number', w: 2 }),
+    F('vDaily', 'Daily one way (mi)', { type: 'number', w: 2 }),
+    F('vUse', 'Use', { type: 'select', opts: ['Commuting', 'Pleasure', 'Business', 'Farm'], w: 2 }),
+    YN('financed', 'Car financed?'),
+    F('lender', 'Bank / lienholder info', { w: 6, showIf: yes('financed') })
+  ];
+  const COVERAGES = [
+    { key: 'bi', label: 'Bodily injury liability', opts: ['15/30', '20/40', '25/50', '30/60', '50/100', '100/300', '250/500'] },
+    { key: 'pd', label: 'Property damage liability', opts: ['5K', '10K', '25K', '100K', '250K'] },
+    { key: 'med', label: 'Medical expense', opts: ['5K', '10K', '25K', '50K', '100K'] },
+    { key: 'um', label: 'Uninsured motorist', opts: ['15/30', '20/40', '25/50', '30/60', '50/100', '100/300', '250/500'], stack: true },
+    { key: 'uim', label: 'Underinsured motorist', opts: ['15/30', '20/40', '25/50', '30/60', '50/100', '100/300', '250/500'], stack: true },
+    { key: 'comp', label: 'Comprehensive deductible', opts: ['250', '500', '1000'] }
+  ];
+
+  const HOME_HISTORY = [
+    F('h_curCo', 'Current insurance company'),
+    F('h_curYears', 'Number of years', { type: 'number' }),
+    YN('h_claims', 'Insurance claims in the last 5 years on this or any other property?'),
+    F('h_claimTypes', 'Claim types', { type: 'multi', opts: ['Fire', 'Theft', 'Windstorm', 'Liability'], w: 6, showIf: yes('h_claims') }),
+    YN('h_animals', 'Animals?'),
+    F('h_dog', 'Type of dog (or other animals)', { w: 6, showIf: yes('h_animals') }),
+    YN('h_cancelled', 'Has any insurer canceled or refused to renew similar insurance?')
+  ];
+  const HOME_CONSTRUCTION = [
+    F('h_year', 'Year home was built', { type: 'number', w: 2 }),
+    F('h_sqft', 'Square feet', { type: 'number', w: 2 }),
+    F('h_stories', 'Number of stories', { type: 'number', w: 2 }),
+    F('h_style', 'Style', { type: 'select', w: 2, opts: ['Row', 'Row-end', 'Twin', 'Townhouse', 'Split level', 'Colonial', 'Rancher', 'Apartment', 'Condo', 'Other'] }),
+    F('h_styleOther', 'Other style', { w: 2, showIf: (g) => g('h_style') === 'Other' }),
+    F('h_walls', 'Type of walls', { w: 2 }),
+    F('h_units', 'Number of units', { type: 'number', w: 2 }),
+    YN('h_assoc', 'Is there an association?'),
+    F('h_baths', 'Number of bathrooms', { type: 'number', w: 2 }),
+    F('h_bathGrade', 'Bathrooms', { type: 'radio', opts: ['Standard', 'Upgraded'], w: 4 }),
+    F('h_exterior', 'Exterior type', { type: 'multi', opts: ['Brick', 'Stone', 'Stucco', 'Frame', 'Siding'], w: 6 }),
+    F('h_roofAge', 'Age of roof (years)', { type: 'number', w: 2 }),
+    F('h_roofDone', 'Roof last done (year)', { w: 4 }),
+    F('h_roofType', 'Roof type', { type: 'multi', opts: ['Flat', 'Pitched', 'Rolled', 'Architectural', 'Asphalt'], w: 6 }),
+    YN('h_electrical', 'Electrical system upgraded?'),
+    F('h_panel', 'Panel', { type: 'radio', opts: ['Fuse', 'Circuit breaker'], w: 6 }),
+    F('h_pipes', 'Plumbing: type of pipes', { w: 6 })
+  ];
+  const HOME_SYSTEMS = [
+    F('h_fuel', 'Heating fuel', { type: 'multi', opts: ['Gas', 'Oil', 'Electric'], w: 3 }),
+    F('h_heatType', 'Heating type', { type: 'multi', opts: ['Forced air', 'Hot water'], w: 3 }),
+    F('h_heatUpdated', 'When was it updated', { w: 3 }),
+    YN('h_central', 'Central air?'),
+    YN('h_heatedFloors', 'Heated floors?'),
+    YN('h_basement', 'Finished basement?'),
+    F('h_basementPct', '% finished', { type: 'number', w: 2, showIf: yes('h_basement') })
+  ];
+  const HOME_FEATURES = [
+    F('h_porch', 'Porch or deck and size', { w: 6 }),
+    F('h_garage', 'Garage', { type: 'radio', opts: ['None', 'One car', 'Two car', 'Three or more'], w: 3 }),
+    F('h_garageType', 'Garage type', { type: 'radio', opts: ['Attached', 'Detached'], w: 3, showIf: (g) => !!g('h_garage') && g('h_garage') !== 'None' }),
+    YN('h_pool', 'Pool?'),
+    F('h_poolPlace', 'Pool location', { type: 'radio', opts: ['In ground', 'Above ground'], w: 3, showIf: yes('h_pool') }),
+    F('h_poolSurface', 'Pool surface', { type: 'radio', opts: ['Cement', 'Liner'], w: 3, showIf: yes('h_pool') }),
+    YN('h_tramp', 'Trampoline or skateboard ramp?')
+  ];
+  const HOME_SAFETY = [
+    YN('h_smoke', 'Smoke detectors?'),
+    F('h_alarm', 'Alarm (type)', { w: 2 }),
+    F('h_fireDist', 'Distance from fire station', { w: 2 }),
+    F('h_hydrant', 'Fire hydrant (distance)', { w: 2 }),
+    YN('h_extinguisher', 'Fire extinguisher?'),
+    YN('h_sump', 'Sump pump?'),
+    YN('h_sumpBackup', 'Battery backup on the sump pump?', { showIf: yes('h_sump') }),
+    YN('h_business', 'Business conducted out of the home?'),
+    F('h_unique', 'Additional unique items (hot tub, bow window, and so on)', { w: 6 })
+  ];
+  const HOME_COVERAGE = [
+    F('h_dwelling', 'Dwelling', { w: 2 }), F('h_liability', 'Liability', { w: 2 }), F('h_deductible', 'Deductible', { w: 2 }),
+    F('h_medpay', 'Med', { w: 3 }), F('h_personal', 'Personal property', { w: 3 })
+  ].concat(MODE === 'home' ? [YN('h_multi', 'Multi-policy discount: auto with the same company?')] : []);
+  const NOTES = [F('notes', 'Anything else to note', { type: 'textarea', w: 6 })];
+
+  const S = (id, title, fields, o) => Object.assign({ id, title, fields }, o || {});
+  const SECTIONS = {
+    auto: [
+      S('applicant', 'Applicant', applicantFields()),
+      S('a-history', 'Insurance history', AUTO_HISTORY, { group: 'Auto', prefix: 'a_' }),
+      S('a-household', 'Household and use', AUTO_HOUSEHOLD),
+      S('drivers', 'Drivers and vehicles', null, { kind: 'drivers', hint: 'Driver 1 is the applicant. Each driver is paired with their vehicle, like the paper form. Add up to six.' }),
+      S('coverage', 'Coverage requested', null, { kind: 'coverage', hint: 'One column per vehicle.' }),
+      S('notes', 'Notes', NOTES)
+    ],
+    home: [
+      S('applicant', 'Applicant', applicantFields()),
+      S('h-history', 'Insurance history', HOME_HISTORY, { group: 'Home' }),
+      S('h-construction', 'Construction', HOME_CONSTRUCTION),
+      S('h-systems', 'Heating and basement', HOME_SYSTEMS),
+      S('h-features', 'Garage, pool and extras', HOME_FEATURES),
+      S('h-safety', 'Safety and unique items', HOME_SAFETY),
+      S('h-coverage', 'Current coverage', HOME_COVERAGE),
+      S('notes', 'Notes', NOTES)
+    ]
+  };
+  SECTIONS.combined = [].concat(
+    [SECTIONS.auto[0]], SECTIONS.auto.slice(1, 5),
+    SECTIONS.home.slice(1, 7),
+    [SECTIONS.auto[5]]
+  );
+
+  // In the combined worksheet both halves have an "Insurance history", so each title says Auto or Home.
+  const AUTO_IDS = ['a-history', 'a-household', 'drivers', 'coverage'];
+  const HOME_IDS = ['h-history', 'h-construction', 'h-systems', 'h-features', 'h-safety', 'h-coverage'];
+  const titleOf = (sec) => (MODE === 'combined' && AUTO_IDS.indexOf(sec.id) !== -1 ? 'Auto: ' : MODE === 'combined' && HOME_IDS.indexOf(sec.id) !== -1 ? 'Home: ' : '') + sec.title;
+
+  // ---- Rendering -----------------------------------------------------------
+  const showIfs = [];   // { el, fn, pre }
+  function fieldHTML(def, pre) {
+    if (def.sub) return '<p class="sub">' + esc(def.sub) + '</p>';
+    const id = pre + def.id;
+    const w = def.w ? ' w' + def.w : '';
+    const cls = 'field' + w + (def.type === 'yn' ? ' qrow' : '');
+    const lab = '<label for="' + id + '">' + esc(def.label) + '</label>';
+    let ctl;
+    switch (def.type) {
+      case 'yn': case 'radio':
+        return '<div class="' + cls + '" data-f="' + id + '"><span class="flabel">' + esc(def.label) + '</span><div class="seg" role="radiogroup">' +
+          def.opts.map((o, i) => '<label><input type="radio" name="' + id + '" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>').join('') + '</div></div>';
+      case 'multi':
+        return '<div class="' + cls + '" data-f="' + id + '"><span class="flabel">' + esc(def.label) + '</span><div class="seg">' +
+          def.opts.map((o) => '<label><input type="checkbox" name="' + id + '" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>').join('') + '</div></div>';
+      case 'select':
+        ctl = '<select id="' + id + '" name="' + id + '"><option value=""></option>' + def.opts.map((o) => '<option>' + esc(o) + '</option>').join('') + '</select>'; break;
+      case 'state':
+        ctl = '<select id="' + id + '" name="' + id + '"><option value=""></option>' + US_STATES.map((s) => '<option>' + s + '</option>').join('') + '</select>'; break;
+      case 'textarea':
+        ctl = '<textarea id="' + id + '" name="' + id + '"></textarea>'; break;
+      case 'age':
+        ctl = '<input id="' + id + '" name="' + id + '" readonly tabindex="-1" placeholder="auto">'; break;
+      default: {
+        const a = { text: '', tel: ' type="tel" inputmode="tel"', email: ' type="email" inputmode="email"', number: ' type="number" min="0" inputmode="numeric"',
+          dob: ' inputmode="numeric" maxlength="10" placeholder="MM/DD/YYYY" data-mask="dob"',
+          ssn: ' inputmode="numeric" maxlength="11" placeholder="000-00-0000" data-mask="ssn" autocomplete="off"',
+          zip: ' inputmode="numeric" maxlength="5" data-mask="zip"' }[def.type] || '';
+        ctl = '<input id="' + id + '" name="' + id + '"' + a + (def.upper ? ' data-mask="upper" autocapitalize="characters" spellcheck="false"' : '') +
+          (def.vin ? ' data-mask="vin" maxlength="17" autocapitalize="characters" spellcheck="false"' : '') +
+          (def.type === 'tel' ? ' data-mask="phone"' : '') + '>';
+      }
+    }
+    return '<div class="' + cls + '" data-f="' + id + '">' + lab + ctl + '</div>';
+  }
+  function gridHTML(fields, pre) { return '<div class="grid">' + fields.map((d) => fieldHTML(d, pre)).join('') + '</div>'; }
+  function registerShowIf(root, fields, pre) {
+    fields.forEach((d) => {
+      if (!d.showIf) return;
+      const el = root.querySelector('[data-f="' + pre + d.id + '"]');
+      if (el) showIfs.push({ el, fn: d.showIf, pre });
+    });
+  }
+
+  let driverSeq = 0;
+  function sectionHTML(sec, idx) {
+    let h = '';
+    if (sec.group) h += '<h2 class="group-title" id="g-' + sec.id + '">' + esc(sec.group) + '</h2>';
+    h += '<section class="sec" id="s-' + sec.id + '" data-sec="' + sec.id + '"><h3 class="sec-title">' + esc(sec.title) + '</h3>';
+    if (sec.hint) h += '<p class="sec-hint">' + esc(sec.hint) + '</p>';
+    if (sec.kind === 'drivers') h += '<div id="driverList"></div><button type="button" class="add-btn" id="addDriver">+ Add another driver</button>';
+    else if (sec.kind === 'coverage') h += '<div class="tablewrap"><table class="cov" id="covTable"></table></div><div class="covnote"><button type="button" class="link-btn" id="covCopy">Copy the first vehicle to all</button></div>';
+    else h += gridHTML(sec.fields, '');
+    return h + '</section>';
+  }
+  function buildPage() {
+    const secs = SECTIONS[MODE];
+    $('body').innerHTML = secs.map(sectionHTML).join('');
+    secs.forEach((s) => { if (s.fields) registerShowIf($('body'), s.fields, ''); });
+    $('jumpLinks').innerHTML = secs.map((s) => '<a href="#s-' + s.id + '">' + esc(titleOf(s)) + '</a>').join('') + '<a href="#deliver">Send</a>';
+    if (MODE !== 'home') { addDriver(); }
+    $('wsDate').value = new Date().toISOString().slice(0, 10);
+  }
+
+  // Drivers ------------------------------------------------------------------
+  function driverCards() { return Array.from(document.querySelectorAll('.driver-card')); }
+  function addDriver() {
+    if (driverCards().length >= MAX_DRIVERS) return;
+    driverSeq += 1;
+    const pre = 'd' + driverSeq + '_';
+    const card = document.createElement('div');
+    card.className = 'card driver-card';
+    card.dataset.pre = pre;
+    card.innerHTML = '<div class="card-head"><strong class="dh">Driver 1</strong><button type="button" class="link-btn dremove">Remove</button></div>' + gridHTML(DRIVER_FIELDS, pre);
+    $('driverList').appendChild(card);
+    registerShowIf(card, DRIVER_FIELDS, pre);
+    if (driverSeq === 1) {
+      $(pre + 'relation').value = 'Self';
+      // Driver 1 is the applicant, so their name follows the applicant block until edited by hand.
+      const nm = $(pre + 'name');
+      const sync = () => { if (!nm.dataset.touched) nm.value = (clean($('firstName').value) + ' ' + clean($('lastName').value)).trim(); };
+      nm.addEventListener('input', () => { nm.dataset.touched = '1'; });
+      $('firstName').addEventListener('input', sync); $('lastName').addEventListener('input', sync);
+      sync();
+    }
+    renumberDrivers();
+    renderCoverage();
+    refresh();
+  }
+  function renumberDrivers() {
+    driverCards().forEach((c, i) => {
+      c.querySelector('.dh').textContent = 'Driver ' + (i + 1) + ' and vehicle ' + (i + 1);
+      c.querySelector('.dremove').hidden = i === 0;
+    });
+    $('addDriver').hidden = driverCards().length >= MAX_DRIVERS;
+  }
+
+  // Coverage matrix ------------------------------------------------------------
+  function renderCoverage() {
+    const t = $('covTable');
+    if (!t) return;
+    const keep = {};
+    t.querySelectorAll('select, input[type=radio]:checked').forEach((e) => { keep[e.name || e.id] = e.value; });
+    const cards = driverCards();
+    let h = '<thead><tr><th>Coverage</th>' + cards.map((c, i) => '<th>Vehicle ' + (i + 1) + '</th>').join('') + '</tr></thead><tbody>';
+    COVERAGES.forEach((cv) => {
+      h += '<tr><td>' + esc(cv.label) + '</td>' + cards.map((c) => {
+        const id = 'cov_' + c.dataset.pre + cv.key;
+        let cell = '<select id="' + id + '" name="' + id + '"><option value=""></option>' + cv.opts.map((o) => '<option>' + esc(o) + '</option>').join('') + '</select>';
+        if (cv.stack) cell += '<select id="' + id + '_st" name="' + id + '_st" style="margin-top:.3rem"><option value=""></option><option>Stacked</option><option>Unstacked</option></select>';
+        return '<td>' + cell + '</td>';
+      }).join('') + '</tr>';
+    });
+    t.innerHTML = h + '</tbody>';
+    Object.keys(keep).forEach((k) => { const e = t.querySelector('[name="' + k + '"]'); if (e) e.value = keep[k]; });
+    $('covCopy').hidden = cards.length < 2;
+  }
+
+  // ---- Reading values --------------------------------------------------------
+  function get(id) {
+    const els = form.querySelectorAll('[name="' + id + '"]');
+    if (!els.length) return '';
+    const holder = els[0].closest('.field');
+    if (holder && holder.hidden) return '';
+    const f = els[0];
+    if (f.type === 'radio') { const c = Array.from(els).find((e) => e.checked); return c ? c.value : ''; }
+    if (f.type === 'checkbox') return Array.from(els).filter((e) => e.checked).map((e) => e.value).join(', ');
+    return clean(f.value);
+  }
+  const getter = (pre) => (k) => get(pre + k);
+
+  function refresh() {
+    for (let pass = 0; pass < 2; pass++) {
+      showIfs.forEach((s) => { if (!s.el.isConnected) return; s.el.hidden = !s.fn(getter(s.pre)); });
+    }
+    driverCards().forEach((c) => {
+      const age = ageFrom(get(c.dataset.pre + 'dob'));
+      const el = $(c.dataset.pre + 'age');
+      if (el) el.value = age == null ? '' : String(age);
+    });
+    updateButton();
+  }
+  function ageFrom(v) {
+    const iso = parseDob(v);
+    if (!iso) return null;
+    const [y, m, d] = iso.split('-').map(Number);
+    const now = new Date();
+    let a = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) a -= 1;
+    return a;
+  }
+
+  // ---- Input masks (same behaviour as the Quick Quote form) ------------------
+  function formatDob(el, ev) {
+    const raw = el.value.replace(/[^\d/.-]/g, '');
+    if (ev && /^delete/.test(ev.inputType || '')) { el.value = raw.slice(0, 10); return; }
+    const parts = []; let cur = '';
+    for (const ch of raw) {
+      if (/\d/.test(ch)) { cur += ch; if (parts.length < 2 && cur.length === 2) { parts.push(cur); cur = ''; } }
+      else if (cur && parts.length < 2) { parts.push(cur.padStart(2, '0')); cur = ''; }
+    }
+    el.value = parts.length ? parts.join('/') + '/' + cur.slice(0, 4) : cur.slice(0, 4);
+    if (parts.length === 2 && !cur) el.value = parts.join('/') + '/';
+  }
+  function padDob(v) {
+    const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(clean(v));
+    return m ? m[1].padStart(2, '0') + '/' + m[2].padStart(2, '0') + '/' + m[3] : clean(v);
+  }
+  // '' when blank, ISO when valid, null when not a plausible date. maxAge 110 and no minimum, since a
+  // "date licensed" is not a birth date either; callers that need a birth date check the age themselves.
+  function parseDob(v) {
+    v = padDob(v);
+    if (!v) return '';
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(v);
+    if (!m) return null;
+    const mo = Number(m[1]), da = Number(m[2]), yr = Number(m[3]);
+    const dt = new Date(yr, mo - 1, da);
+    if (dt.getFullYear() !== yr || dt.getMonth() !== mo - 1 || dt.getDate() !== da) return null;
+    if (dt.getTime() > Date.now() || (Date.now() - dt.getTime()) / 31557600000 > 110) return null;
+    return m[3] + '-' + m[1] + '-' + m[2];
+  }
+  const MASKS = {
+    dob: (el, ev) => formatDob(el, ev),
+    ssn: (el) => { const d = digits(el.value).slice(0, 9); el.value = d.length > 5 ? d.slice(0, 3) + '-' + d.slice(3, 5) + '-' + d.slice(5) : d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d; },
+    zip: (el) => { el.value = digits(el.value).slice(0, 5); },
+    upper: (el) => { el.value = el.value.toUpperCase().replace(/[^A-Z0-9*-]/g, ''); },
+    vin: (el) => { el.value = el.value.toUpperCase().replace(/[^A-HJ-NPR-Z0-9]/g, ''); },
+    phone: (el, ev) => {
+      if (ev && /^delete/.test(ev.inputType || '')) return;
+      const d = digits(el.value).slice(0, 10);
+      el.value = d.length > 6 ? '(' + d.slice(0, 3) + ') ' + d.slice(3, 6) + '-' + d.slice(6) : d.length > 3 ? '(' + d.slice(0, 3) + ') ' + d.slice(3) : d;
+    }
+  };
+  form.addEventListener('input', (ev) => {
+    const el = ev.target;
+    const m = el.dataset && el.dataset.mask;
+    if (m && MASKS[m]) MASKS[m](el, ev);
+    if (el.closest('.field-error')) el.closest('.field-error').classList.remove('field-error');
+    dirty = true;
+    refresh();
+    if (el.dataset && el.dataset.mask === 'vin' && el.value.length === 17) decodeVin(el);
+    if (el.dataset && el.dataset.mask === 'zip' && el.value.length === 5) lookupZip(el);
+  });
+  form.addEventListener('change', () => { dirty = true; refresh(); });
+  form.addEventListener('focusout', (ev) => { if (ev.target.dataset && ev.target.dataset.mask === 'dob') ev.target.value = padDob(ev.target.value); });
+  form.addEventListener('click', (ev) => {
+    if (ev.target.id === 'addDriver') addDriver();
+    else if (ev.target.classList.contains('dremove')) { ev.target.closest('.driver-card').remove(); renumberDrivers(); renderCoverage(); refresh(); }
+    else if (ev.target.id === 'covCopy') copyCoverage();
+  });
+  function copyCoverage() {
+    const cards = driverCards(); if (cards.length < 2) return;
+    COVERAGES.forEach((cv) => {
+      ['', '_st'].forEach((sfx) => {
+        const src = $('cov_' + cards[0].dataset.pre + cv.key + sfx);
+        if (!src) return;
+        cards.slice(1).forEach((c) => { const t = $('cov_' + c.dataset.pre + cv.key + sfx); if (t) t.value = src.value; });
+      });
+    });
+  }
+
+  // Free lookups (NHTSA for VINs, zippopotam.us for ZIPs). Best effort; failures are silent.
+  async function decodeVin(el) {
+    const pre = el.name.replace(/vin$/, '');
+    try {
+      const r = await fetch('https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/' + el.value + '?format=json');
+      const x = (await r.json()).Results[0] || {};
+      if (x.ModelYear && x.Make) {
+        [['vYear', x.ModelYear], ['vMake', x.Make], ['vModel', x.Model]].forEach(([k, v]) => {
+          const t = $(pre + k); if (!t || !v) return;
+          t.value = k === 'vMake' ? String(v).replace(/\b(\w)(\w*)/g, (m, a, b) => a + b.toLowerCase()) : v;
+        });
+      }
+    } catch (e) { /* ignore */ }
+  }
+  async function lookupZip(el) {
+    if (el.id !== 'zip') return;
+    try {
+      const r = await fetch('https://api.zippopotam.us/us/' + el.value);
+      if (!r.ok) return;
+      const p = (await r.json()).places[0];
+      if (!clean($('city').value)) $('city').value = p['place name'];
+      if (!$('state').value) $('state').value = p['state abbreviation'];
+      refresh();
+    } catch (e) { /* ignore */ }
+  }
+
+  // ---- Collecting answers for the note and the PDF -----------------------------
+  function collect() {
+    const out = [];
+    const rowsFor = (fields, pre) => {
+      const g = getter(pre);
+      const rows = [];
+      fields.forEach((d) => {
+        if (d.sub || d.type === 'age') { if (d.type === 'age') { const v = g(d.id); if (v) rows.push({ label: d.label, value: v }); } return; }
+        const v = g(d.id);
+        if (v) rows.push({ label: d.short || d.label, value: v, secret: !!d.secret });
+      });
+      return rows;
+    };
+    SECTIONS[MODE].forEach((sec) => {
+      if (sec.kind === 'drivers') {
+        driverCards().forEach((c, i) => {
+          const rows = rowsFor(DRIVER_FIELDS, c.dataset.pre);
+          if (rows.length > 1 || (rows.length === 1 && rows[0].label !== 'Relation')) out.push({ title: 'Driver ' + (i + 1) + ' and vehicle ' + (i + 1), rows });
+        });
+      } else if (sec.kind === 'coverage') {
+        const cards = driverCards();
+        const rows = [];
+        COVERAGES.forEach((cv) => {
+          const vals = cards.map((c) => {
+            const a = get('cov_' + c.dataset.pre + cv.key), s = cv.stack ? get('cov_' + c.dataset.pre + cv.key + '_st') : '';
+            return a ? a + (s ? ' ' + s.toLowerCase() : '') : '';
+          });
+          if (!vals.some(Boolean)) return;
+          const same = vals.every((v) => v === vals[0]);
+          rows.push({ label: cv.label, value: same ? vals[0] : vals.map((v, i) => 'V' + (i + 1) + ': ' + (v || '-')).join('   ') });
+        });
+        if (rows.length) out.push({ title: titleOf(sec), rows });
+      } else {
+        const rows = rowsFor(sec.fields, '');
+        if (rows.length) out.push({ title: titleOf(sec), rows });
+      }
+    });
+    return out;
+  }
+  const maskSsn = (v) => (digits(v).length >= 4 ? '***-**-' + digits(v).slice(-4) : '***');
+
+  function noteBody(secs) {
+    const lines = [];
+    const date = $('wsDate').value, agent = clean($('wsAgent').value);
+    lines.push('Source: ' + PAGE_TITLE + (agent ? ' (taken by ' + agent + ')' : '') + (date ? ', ' + date : ''));
+    secs.forEach((s) => {
+      const rows = s.rows.filter((r) => !r.secret);
+      if (!rows.length) return;
+      lines.push('', '== ' + s.title + ' ==');
+      rows.forEach((r) => lines.push(r.label.replace(/\?$/, '') + ': ' + r.value));
+    });
+    lines.push('', '(SSNs are not included in this note.)');
+    return lines.join('\n');
+  }
+
+  // ---- PDF -----------------------------------------------------------------------
+  async function loadJsPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+    await new Promise((res, rej) => {
+      const s = document.createElement('script');
+      s.src = JSPDF_URL; s.onload = res; s.onerror = () => rej(new Error('PDF tool did not load'));
+      document.head.appendChild(s);
+    });
+    return window.jspdf.jsPDF;
+  }
+  const pdfText = (s) => String(s).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/[^\x20-\x7E\n]/g, '');
+  function fileName() {
+    const nm = [clean($('lastName').value), clean($('firstName').value)].filter(Boolean).join(', ') || 'Applicant';
+    return (PAGE_TITLE + ' - ' + nm + ' - ' + ($('wsDate').value || new Date().toISOString().slice(0, 10))).replace(/[\\/:*?"<>|]/g, '') + '.pdf';
+  }
+  async function makePdf(secs, fullSsn) {
+    const JsPDF = await loadJsPdf();
+    const doc = new JsPDF({ unit: 'pt', format: 'letter' });
+    const W = 612, H = 792, M = 44, LABEL_W = 200, VAL_X = M + LABEL_W + 10, VAL_W = W - M - VAL_X;
+    let y = M;
+    const logo = $('logo');
+    try { const h = 42, w = h * (logo.naturalWidth / logo.naturalHeight); doc.addImage(logo.src, 'PNG', M, y - 6, w, h); } catch (e) {}
+    doc.setFont('helvetica', 'bold').setFontSize(17).setTextColor(11, 13, 16).text(pdfText(PAGE_TITLE), W - M, y + 10, { align: 'right' });
+    const agent = clean($('wsAgent').value);
+    doc.setFont('helvetica', 'normal').setFontSize(9).setTextColor(90, 94, 98)
+      .text(pdfText(($('wsDate').value || '') + (agent ? '   |   Taken by ' + agent : '')), W - M, y + 25, { align: 'right' });
+    y += 50;
+    doc.setDrawColor(3, 181, 136).setLineWidth(1.6).line(M, y, W - M, y);
+    y += 20;
+    const room = (n) => { if (y + n > H - M - 14) { doc.addPage(); y = M; } };
+    secs.forEach((s) => {
+      room(60);
+      doc.setFont('helvetica', 'bold').setFontSize(10.5).setTextColor(2, 121, 91).text(pdfText(s.title).toUpperCase(), M, y);
+      y += 5; doc.setDrawColor(210, 210, 204).setLineWidth(.6).line(M, y, W - M, y); y += 14;
+      s.rows.forEach((r) => {
+        const val = r.secret ? (fullSsn ? r.value : maskSsn(r.value)) : r.value;
+        doc.setFont('helvetica', 'normal').setFontSize(8.6);
+        const ll = doc.splitTextToSize(pdfText(r.label), LABEL_W);
+        doc.setFont('helvetica', 'bold').setFontSize(9.6);
+        const vl = doc.splitTextToSize(pdfText(val), VAL_W);
+        const n = Math.max(ll.length, vl.length), hgt = n * 11.5 + 4;
+        room(hgt);
+        doc.setFont('helvetica', 'normal').setFontSize(8.6).setTextColor(90, 94, 98).text(ll, M, y);
+        doc.setFont('helvetica', 'bold').setFontSize(9.6).setTextColor(11, 13, 16).text(vl, VAL_X, y);
+        y += hgt;
+      });
+      y += 10;
+    });
+    const pages = doc.getNumberOfPages();
+    for (let i = 1; i <= pages; i++) {
+      doc.setPage(i);
+      doc.setFont('helvetica', 'normal').setFontSize(8).setTextColor(130, 134, 138)
+        .text('Paragon Insurance Group  |  ' + pdfText(PAGE_TITLE) + (fullSsn ? '' : '  |  SSNs masked'), M, H - 26)
+        .text('Page ' + i + ' of ' + pages, W - M, H - 26, { align: 'right' });
+    }
+    doc.save(fileName());
+  }
+
+  // ---- EZLynx --------------------------------------------------------------------
+  const primaryDob = () => (MODE === 'home' ? get('dob') : (driverCards()[0] ? get(driverCards()[0].dataset.pre + 'dob') : ''));
+  async function sendHook(url, data) {
+    if (clean($('website').value)) return 'skipped';
+    if (!isLive) return 'preview';
+    if (!url) return 'missing';
+    try { await fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: new URLSearchParams(data) }); return 'sent'; }
+    catch (e) { return 'failed'; }
+  }
+  async function sendEzlynx(secs, newApplicant) {
+    const base = {
+      leadId, source: SOURCE_NAME, landingPage: LANDING_PAGE, applicantType: 'personal', businessName: '',
+      firstName: get('firstName'), lastName: get('lastName'), email: get('email').toLowerCase(), phone: digits(get('phone')), coverage: COVERAGE_NAME
+    };
+    let r1 = 'skipped';
+    if (newApplicant) {
+      r1 = await sendHook(HOOKS.stage1, Object.assign({}, base, {
+        stage: '1', driverNoteTitle: '', driverNoteBody: '',
+        street: get('street'), city: get('city'), state: get('state'), zip: get('zip'),
+        lobCode: LOB[0], lobCode2: LOB[1], dateOfBirth: parseDob(primaryDob()) || '',
+        spouseDateOfBirth: '', spouseFirstName: '', spouseLastName: '', spouseEmail: '', spouseRelationship: '',
+        secondaryContactFirstName: '', secondaryContactLastName: '', submittedAt: new Date().toISOString()
+      }));
+      if (r1 === 'sent') await sleep(1500);   // let the applicant exist before the note looks for it
+    }
+    const r2 = await sendHook(HOOKS.stage2, Object.assign({}, base, {
+      stage: '2', noteTitle: 'Quote Worksheet | ' + PAGE_TITLE + ' | ' + ($('wsDate').value || ''), noteBody: noteBody(secs), extraNotes: get('notes'), submittedAt: new Date().toISOString()
+    }));
+    return { r1, r2 };
+  }
+
+  // ---- Submit ---------------------------------------------------------------------
+  let dirty = false, busy = false;
+  const choice = () => (form.querySelector('input[name="deliver"]:checked') || {}).value || 'both';
+  function updateButton() {
+    const c = choice();
+    $('go').textContent = c === 'pdf' ? 'Download PDF' : c === 'ezlynx' ? 'Post to EZLynx' : 'Post to EZLynx and download PDF';
+    $('ezOpts').hidden = c === 'pdf';
+    $('pdfOpts').hidden = c === 'ezlynx';
+  }
+  function fail(msg, el) {
+    $('formError').textContent = msg;
+    if (el) { const f = el.closest('.field'); if (f) f.classList.add('field-error'); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); try { el.focus({ preventScroll: true }); } catch (e) {} }
+    return false;
+  }
+  function validate(c) {
+    $('formError').textContent = '';
+    form.querySelectorAll('.field-error').forEach((e) => e.classList.remove('field-error'));
+    // Birth dates must be real dates, wherever they are.
+    for (const el of form.querySelectorAll('[data-mask="dob"]')) {
+      const v = clean(el.value);
+      if (!v || el.closest('.field').hidden) continue;
+      const iso = parseDob(v);
+      if (iso === null) return fail('Check the date in "' + el.closest('.field').querySelector('label').textContent + '". It should look like 08/14/1981.', el);
+    }
+    if (c !== 'pdf') {
+      if (!get('firstName')) return fail('EZLynx needs the first name.', $('firstName'));
+      if (!get('lastName')) return fail('EZLynx needs the last name.', $('lastName'));
+      const em = get('email');
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return fail('EZLynx needs a valid email. It is how the note finds the applicant.', $('email'));
+    }
+    return true;
+  }
+  form.addEventListener('change', (ev) => { if (ev.target.name === 'deliver') updateButton(); });
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    if (busy) return;
+    const c = choice();
+    if (!validate(c)) return;
+    busy = true; $('go').disabled = true; $('result').hidden = true;
+    const secs = collect();
+    const lines = []; let warn = false;
+    try {
+      if (c !== 'pdf') {
+        const newApp = (form.querySelector('input[name="ezmode"]:checked') || {}).value !== 'note';
+        const { r1, r2 } = await sendEzlynx(secs, newApp);
+        if (r2 === 'preview') lines.push('EZLynx: preview mode, nothing was sent.');
+        else if (r2 === 'sent' && (r1 === 'sent' || r1 === 'skipped')) lines.push(newApp ? 'EZLynx: applicant, opportunity and note sent. They appear in a minute or two.' : 'EZLynx: note sent. It attaches to the applicant with that email.');
+        else if (r2 === 'skipped') lines.push('EZLynx: nothing sent.');
+        else { warn = true; lines.push('EZLynx: could not send (' + r1 + ' / ' + r2 + '). Download the PDF so nothing is lost, then try again.'); }
+      }
+      if (c !== 'ezlynx') {
+        try { await makePdf(secs, $('fullSsn').checked); lines.push('PDF: downloaded as ' + fileName() + '.'); }
+        catch (e) { warn = true; lines.push('PDF: the PDF tool could not load. Check the connection and try again, or use your browser\'s Print and save as PDF.'); }
+      }
+    } finally { busy = false; $('go').disabled = false; }
+    const box = $('result');
+    box.className = 'result' + (warn ? ' warn' : '');
+    box.innerHTML = '<h3>' + (warn ? 'Needs attention' : 'Done') + '</h3><ul>' + lines.map((l) => '<li>' + esc(l) + '</li>').join('') + '</ul><button type="button" class="link-btn" id="newWs">Start a new worksheet</button>';
+    box.hidden = false;
+    box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (!warn) dirty = false;
+  });
+  document.addEventListener('click', (ev) => {
+    if (ev.target.id === 'newWs' || ev.target.id === 'clearBtn') {
+      if (ev.target.id === 'clearBtn' && dirty && !window.__skipConfirm) { if (!confirm('Clear everything on this worksheet?')) return; }
+      dirty = false; location.reload();
+    }
+  });
+  window.addEventListener('beforeunload', (ev) => { if (dirty) { ev.preventDefault(); ev.returnValue = ''; } });
+
+  buildPage();
+  $('previewBanner').hidden = isLive;
+  updateButton();
+  refresh();
+})();
+</script>
+</body></html>
